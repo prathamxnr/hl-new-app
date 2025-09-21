@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hyperlook.ai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-background: #111111;
+        --color-panel: #1A1A1A;
+        --color-border: #333333;
+        --color-text-primary: #EAEAEA;
+        --color-text-secondary: #A0A0A0;
+        --color-accent-pink: #F7CAC9;
+        --color-accent-lavender: #C3A9E1;
+        --gradient-start: var(--color-accent-pink);
+        --gradient-end: var(--color-accent-lavender);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--color-background);
+        color: var(--color-text-primary);
+      }
+      h1, h2, h3, .font-display {
+        font-family: 'Playfair Display', serif;
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      .animate-marquee {
+        animation: marquee 30s linear infinite;
+      }
+
+      @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      .text-gradient {
+        background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .btn-primary {
+        background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 15px 0 rgba(247, 202, 201, 0.2);
+      }
+      .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px 0 rgba(247, 202, 201, 0.4);
+      }
+      
+      .btn-secondary {
+        background-color: var(--color-panel);
+        border: 1px solid var(--color-border);
+        transition: all 0.2s ease-in-out;
+      }
+      .btn-secondary:hover {
+        border-color: var(--color-accent-pink);
+        color: var(--color-accent-pink);
+      }
+      
+      .btn-secondary.active {
+        background-color: var(--color-accent-pink);
+        border-color: var(--color-accent-pink);
+        color: var(--color-background);
+      }
+
+      .form-input {
+        background-color: #1F1F1F;
+        border: 1px solid var(--color-border);
+        border-radius: 0.375rem;
+        padding: 0.5rem 0.75rem;
+        width: 100%;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: var(--color-accent-pink);
+        box-shadow: 0 0 0 2px rgba(247, 202, 201, 0.3);
+      }
+
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 4px;
+        background: var(--color-border);
+        border-radius: 2px;
+        outline: none;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: var(--color-accent-pink);
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid var(--color-background);
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: var(--color-accent-pink);
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid var(--color-background);
+      }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.0.3",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "vite": "https://aistudiocdn.com/vite@^7.1.6",
+    "firebase-admin": "https://aistudiocdn.com/firebase-admin@^13.5.0",
+    "firebase-functions": "https://aistudiocdn.com/firebase-functions@^6.4.0",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.3.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-[var(--color-background)] text-[var(--color-text-primary)]">
+    <div id="root"></div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
